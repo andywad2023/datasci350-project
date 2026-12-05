@@ -174,61 +174,6 @@ As we can see from @tbl-spend-outcome from 2000 to 2023, China's spending increa
 
 Now if we take a look at @fig-spend-outcome, we are able to analyze this pattern over time. China's line seems to be climbing steeply with increasing spending, while the US's line is much flatter and even falls in 2020 and 2021 due to COVID-19 (even though spending continues to rise). What's most interesting is that in 2023, the US was spending around nine times more per person than China, but the life expectancy was around the same (78.4 vs. 78.0 years). This may be due to diminishing returns as China started from a much worse position in 2000, while the US was already near the top. These patterns are purely an association and do not prove or disprove the effectiveness of spending.
 
-::: {.callout-warning}
-## Demo chunk: delete this section and replace it with your own work
-
-Everything between here and the end of this section is example code. It
-exists so that you can build the container and see something render on
-day one. Remove it once your own analysis works.
-:::
-
-The chunk below reads the saved snapshot in `data/raw/`, not the live
-API, and draws one line chart.
-
-```{python}
-# | label: fig-demo
-# | fig-cap: "Life expectancy at birth, 2000 to 2023. Source: World Bank."
-
-import duckdb
-import matplotlib.pyplot as plt
-
-# Read the saved snapshot. DuckDB runs SQL straight over the CSV file,
-# and .df() hands the result back as a pandas DataFrame. The file is
-# committed to the repository, so this line works on any machine, with
-# or without an internet connection. If you changed OUTPUT_NAME in
-# scripts/pull_data.py, change the file name here as well.
-data = duckdb.sql(
-    "SELECT country, year, value "
-    "FROM 'data/raw/life_expectancy.csv' "
-    "ORDER BY country, year"
-).df()
-
-print(f"Loaded {len(data)} rows covering {data['country'].nunique()} countries.")
-
-# Draw one line per country. groupby splits the table into one smaller
-# table per country, and the loop draws each of them in turn.
-fig, ax = plt.subplots(figsize=(7, 4))
-
-for country, subset in data.groupby("country"):
-    ax.plot(subset["year"], subset["value"], marker="o", markersize=3, label=country)
-
-ax.set_xlabel("Year")
-ax.set_ylabel("Life expectancy at birth (years)")
-ax.set_title("Life expectancy, 2000 to 2023")
-ax.legend()
-ax.grid(alpha=0.3)
-
-plt.tight_layout()
-plt.show()
-```
-
-A short paragraph should follow every figure, saying what the reader
-should take from it. @fig-demo shows life expectancy higher in 2023 than
-in 2000 in all four countries. It fell in 2020 and 2021 in Brazil, India
-and the United States, but not in Nigeria.
-
-Your report needs at least two visualisations. Add the second one here.
-
 # Limitations
 
 We cannot utilize this analysis to prove spending causes better health outcomes since it is more correlation rather than causation. We can explain these results using multiple confounding variables. For example, health outcomes are additionally dependent on income, education, and medical technology that have also likely risen during our studied timeframe. This makes it especially hard to determine which factor impacted health outcomes the most. 
