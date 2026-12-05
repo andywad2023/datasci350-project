@@ -112,6 +112,64 @@ country-year observations.
 
 # Results
 
+## Healthcare Expenditure and Outcomes
+
+In this section, we will ask if higher health spending is correlated with better health outcomes and how much each country gains in outcomes for additional dollars spent. 
+
+```{python}
+#| label: tbl-spend-outcome
+#| tbl-cap: "Health spending and outcomes in 2000 and 2023."
+
+import duckdb
+import matplotlib.pyplot as plt
+
+long = duckdb.sql("""
+    SELECT country, year, indicator, value
+    FROM 'data/raw/*.csv'
+    WHERE indicator IN ('SH.XPD.CHEX.PP.CD', 'SP.DYN.LE00.IN', 'SH.DYN.MORT')
+    ORDER BY country, year
+""").df()
+
+duckdb.sql("""
+    SELECT a.country,
+           a.indicator,
+           ROUND(a.value, 1) AS value_2000,
+           ROUND(b.value, 1) AS value_2023,
+           ROUND(b.value - a.value, 1) AS change
+    FROM long AS a
+    INNER JOIN long AS b
+        ON a.country = b.country AND a.indicator = b.indicator
+    WHERE a.year = 2000
+      AND b.year = 2023
+    ORDER BY a.indicator, a.country
+""").df()
+```
+
+```{python}
+#| label: fig-spend-outcome
+#| fig-cap: "Health spending per capita V.S life expectancy and under-five mortality in 2000 to 2023, Source: World Bank.."
+
+wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()
+
+fig, axes = plt.subplots(1, 2, figsize = (9, 4))
+
+for country, subset in wide.groupby("country"):
+    axes[0].plot(subset["SH.XPD.CHEX.PP.CD"], subset["SP.DYN.LE00.IN"], marker = "o", markersize = 3, label = country)
+    axes[1].plot(subset["SH.XPD.CHEX.PP.CD"], subset["SH.DYN.MORT"], marker = "o", markersize = 3, label = country)
+
+axes[0].set_ylabel("Life expectancy at birth (years)")
+axes[1].set_ylabel("Under-five mortality (per 1,000 live births)")
+
+for ax in axes:
+    ax.set_xscale("log")
+    ax.set_xlabel("Health spending per capita (PPP $, log scale)")
+    ax.grid(alpha = 0.3)
+
+axes[0].legend()
+plt.tight_layout()
+plt.show()
+```
+
 ::: {.callout-warning}
 ## Demo chunk: delete this section and replace it with your own work
 
