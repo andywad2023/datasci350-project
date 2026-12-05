@@ -1,10 +1,12 @@
 ---
-title: "Your project title goes here"
+title: "Comparing Healthcare Spending and Outcomes in the United States and China"
 subtitle: "DATASCI 350: Data Science Computing"
 author:
-  - "First group member"
-  - "Second group member"
-  - "Third group member"
+  - "Andy Wang"
+  - "Bobby Hu"
+  - "Aidan Li"
+  - "James Tsai"
+  - "Kejun Lu"
 date: today
 lang: en-GB
 format:
@@ -32,34 +34,81 @@ Aim for 1,500 to 2,500 words, not counting code.
 
 # Research question
 
-State your research question in the first paragraph. Say what you want to
-find out, for which countries, and over which years.
+How have healthcare expenditure and health outcomes evolved in the United States and China between 2000 and 2023, and how do the two countries compare?
 
-Then give the reader two or three sentences on why the question is worth
-asking, and one sentence on what you found. A reader who stops here
-should still know what the report says.
+We're interested in this question because of our group's shared background in those two countries, and notably how the two's healthcare systems and policies differ. We know that healthcare expenditure and health outcomes are critical indicators of a country's well-being, so understanding the trends and differences between the United States and China can provide insights into the effectiveness of healthcare policies and investments in these two major economies.
+
+**Should add one sentence on what we found after we finish the analysis.**
 
 # Data
 
-Describe your data. Answer these questions.
+We use data from the [World Bank's World Development Indicators (WDI) API](https://data.worldbank.org/indicator), a publicly available database that provides economic, social, and development indicators across countries. Our sample covers the United States and China from 2000 to 2023.
 
-- Which API did you use, and which indicator or endpoint?
-- Which countries, years, or units does your sample cover?
-- How many rows do you have, and how many values are missing?
+We selected six indicators covering three dimensions of healthcare: expenditure, health outcomes, and funding structure.
 
-Say how the data reached this report. The script in `scripts/pull_data.py`
-called the API once and saved the response to `data/raw/`. This report
-reads that saved copy. It never calls the API itself.
+| Indicator | World Bank API Code | Unit |
+|:----------|:--------------------|:-----|
+| Current health expenditure per capita (PPP) | `SH.XPD.CHEX.PP.CD` | Current international dollars |
+| Current health expenditure as a share of GDP | `SH.XPD.CHEX.GD.ZS` | % of GDP |
+| Life expectancy at birth | `SP.DYN.LE00.IN` | Years |
+| Under-five mortality rate | `SH.DYN.MORT` | Deaths per 1,000 live births |
+| Out-of-pocket expenditure | `SH.XPD.OOPC.CH.ZS` | % of current health expenditure |
+| Domestic general government health expenditure | `SH.XPD.GHED.CH.ZS` | % of current health expenditure |
+
+: Selected World Bank indicators and their units. {#tbl-indicators}
+
+As shown in @tbl-indicators, we use purchasing power parity (PPP) to compare healthcare expenditure per capita while accounting for differences in purchasing power between the two countries, and we also included healthcare expenditure as a percentage of GDP, which provides another perspective and measures how much of the country's economic output is spent on healthcare.
+
+Our dataset contains 288 indicator observations, which covers 48 country-year combinations across six indicators. Each indicator contains 48 observations, which has annual data for both countries from 2000 to 2023. There are no missing values or duplicate country-year observations.
+
+We used Python's `requests` library in `scripts/pull_data.py` to retrieve data from the World Bank API. Both the original JSON responses and the tidy CSV files are saved in `data/raw/` and committed to our GitHub repository. This report reads exclusively from these saved files rather than making live API requests, which makes our results reproducible even if the source data are updated or the API becomes unavailable.
 
 # Methods
 
-Explain what you did with the data, in plain language, before the code
-shows how you did it.
+We mainly use a descriptive and comparative approach to compare healthcare expenditure and health outcomes between the United States and China. Rather than trying to find any causal relationship, our objective is to identify trends, differences, and associations between the two countries and the variables over time.
 
-The rubric does not reward complicated statistics. A careful set of
-descriptive statistics, correctly interpreted, scores better than an
-advanced method used incorrectly. Choose the method that fits your
-question.
+We use `duckdb` to query the saved datasets, filter observations, calculate summary statistics, and join indicators based on country codes and years where necessary. We use `pandas` for additional data manipulation and `matplotlib` to visualize our results.
+
+Our analysis is divided into four main components:
+
+1. **Healthcare Expenditure:** We examine trends in healthcare spending per capita and as a percentage of GDP, and we compare the magnitude and trend of spending between the two countries.
+
+2. **Health Outcomes:** We compare changes in life expectancy and under-five mortality to understand how health outcomes have evolved over the 24-year period.
+
+3. **Healthcare Funding Structure:** We examine the roles of government funding and out-of-pocket expenditure, and how their relative contributions have changed over time.
+
+4. **Healthcare expenditure and outcomes:** We examine whether increases in healthcare expenditure is associated with improvements in health outcomes and compare the outcomes achieved by the two countries at different spending levels.
+
+We present our findings through descriptive statistics and visualizations, including time-series comparisons and scatter plots. All analysis and visualizations can be reproduced using the Docker container included in our repository.
+
+# Data Validation
+Before conducting the analysis, we check the completeness of our datasets by examining the number of observations, countries, years, missing values and duplicate country-year combinations for each indicator.
+
+```{python}
+import duckdb
+
+df = duckdb.sql("""
+    SELECT *
+    FROM 'data/raw/*.csv'
+""").df()
+
+duckdb.sql("""
+    SELECT
+        indicator,
+        COUNT(*) AS observations,
+        COUNT(DISTINCT country_code) AS countries,
+        MIN(year) AS first_year,
+        MAX(year) AS last_year,
+        COUNT(*) - COUNT(value) AS missing_values,
+        COUNT(*) - COUNT(DISTINCT (country_code, year)) AS duplicate_rows
+    FROM df
+    GROUP BY indicator
+    ORDER BY indicator
+""").df()
+```
+
+After checking our dataset, there are 288 indicator observations, or 48 country-year combinations across six indicators. There are no missing values or duplicate
+country-year observations.
 
 # Results
 
@@ -139,6 +188,7 @@ what you would need in order to go further.
 State how your group used AI tools. Name each tool. Say which parts of
 the work it touched, for example drafting code, debugging an error, or
 editing prose.
+- Andy Wang: used Github Copilot suggest code to help with data validation code and written language; used ChatGPT to help solve the issue regarding my pull data python script code as initially it didn't work, as well as help fix my problems with Docker when I initially ran it.
 
 Every group member must be able to explain any part of this submission.
 
@@ -146,6 +196,6 @@ Every group member must be able to explain any part of this submission.
 
 Say who did what. One or two sentences per person is enough.
 
-- First group member: wrote the pull script, cleaned the data.
+- Andy Wang: set up the shared GitHub repository, came up with the research question and the sub-questions, and revised the data collection script to retrieve all six indicators dara. Cleaned and validated the datasets, tested the Docker container, and wrote the Data and Methods and Data Validation sections.
 - Second group member: built the figures, wrote the results section.
 - Third group member: set up the container, edited the final report.
