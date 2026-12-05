@@ -147,7 +147,7 @@ duckdb.sql("""
 
 ```{python}
 #| label: fig-spend-outcome
-#| fig-cap: "Health spending per capita V.S life expectancy and under-five mortality in 2000 to 2023, Source: World Bank.."
+#| fig-cap: "Health spending per capita vs. life expectancy and under-five mortality in 2000 to 2023, Source: World Bank."
 
 wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()
 
@@ -169,6 +169,10 @@ axes[0].legend()
 plt.tight_layout()
 plt.show()
 ```
+
+As we can see from @tbl-spend-outcome from 2000 to 2023, China's spending increased about 11 times from 130 to 1,487 PPP dollars. Life expectancy increased by 5.7 years and the under-five mortality fell from 36.6 to 6.1 deaths per 1,000 births. US, on the other hand, increased spending by three times from 4,549 to 13,473 PPP dollars. Life expectancy rose by only 1.7 years and the under-five mortality fell from 8.4 to 6.5. If we put this per dollar, China gained about 4.2 years of life expectancy for each extra 1,000 dollars per person while the US only gained about 0.2 years. This shows us that both countries spent much more money on health in 2023 than 2000, but China's outcomes were far more successful.
+
+Now if we take a look at @fig-spend-outcome, we are able to analyze this pattern over time. China's line seems to be climbing steeply with increasing spending, while the US's line is much flatter and even falls in 2020 and 2021 due to COVID-19 (even though spending continues to rise). What's most interesting is that in 2023, the US was spending around nine times more per person than China, but the life expectancy was around the same (78.4 vs. 78.0 years). This may be due to diminishing returns as China started from a much worse position in 2000, while the US was already near the top. These patterns are purely an association and do not prove or disprove the effectiveness of spending.
 
 ::: {.callout-warning}
 ## Demo chunk: delete this section and replace it with your own work
@@ -227,14 +231,11 @@ Your report needs at least two visualisations. Add the second one here.
 
 # Limitations
 
-Be honest about what your data and your method cannot tell you.
+We cannot utilize this analysis to prove spending causes better health outcomes since it is more correlation rather than causation. We can explain these results using multiple confounding variables. For example, health outcomes are additionally dependent on income, education, and medical technology that have also likely risen during our studied timeframe. This makes it especially hard to determine which factor impacted health outcomes the most. 
 
-Useful things to write about:
+Beyond this, we have only compared data between two countries, meaning we cannot directly apply our findings to other places of the world. Other countries have different starting points, backgrounds, and trends that have to be independently analyzed to generalize our conclusions. Similarly, it's important to note that the COVID-19 years distort data, especially in the United States. Different countries may report data from this era differently, making these trends harder to fully interpret.
 
-- Country-years with no measurement, and what dropping them does to your
-  comparison.
-- Indicators that measure something narrower than their name suggests.
-- Correlations you cannot read as causal, and why.
+Lastly, the indicators we analyze do not fully represent health outcomes. Life expectancy and child mortality can be argued to represent survival of a country more than the quality of life and care, though they are highly correlated. As stated previously, different countries also report data differently, especially in healthcare, making it hard to fairly make comparisons. 
 
 # Conclusion
 
@@ -247,6 +248,7 @@ State how your group used AI tools. Name each tool. Say which parts of
 the work it touched, for example drafting code, debugging an error, or
 editing prose.
 - Andy Wang: used Github Copilot suggest code to help with data validation code and written language; used ChatGPT to help solve the issue regarding my pull data python script code as initially it didn't work, as well as help fix my problems with Docker when I initially ran it.
+- Aidan Li: Asked Claude AI how to join a table with itself in the "Health spending and outcomes in 2000 and 2023" table. Attempted to build the figure with the original "long" table, errored, and Claude AI helped debug with `wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()`
 
 Every group member must be able to explain any part of this submission.
 
@@ -255,5 +257,5 @@ Every group member must be able to explain any part of this submission.
 Say who did what. One or two sentences per person is enough.
 
 - Andy Wang: set up the shared GitHub repository, came up with the research question and the sub-questions, and revised the data collection script to retrieve all six indicators dara. Cleaned and validated the datasets, tested the Docker container, and wrote the Data and Methods and Data Validation sections.
-- Second group member: built the figures, wrote the results section.
+- Aidan Li: Analyzed the relationship between healthcare spending and health outcomes and built/wrote the DuckDB queries and interpretation in the "Healthcare Expenditure and Outcomes"  section. Additionally wrote the limitations section.
 - Third group member: set up the container, edited the final report.
