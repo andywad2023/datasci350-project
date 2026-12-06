@@ -112,6 +112,79 @@ country-year observations.
 
 # Results
 
+## Healthcare Funding Structure
+
+From the year 2000 to 2023, the proportion of health spending covered by the government and the proportion paid directly by families changed in both China and America. How did the government share and the families' out-of-pocket share change in each country? These two proportions use that specific country's total current health expenditure for that year as their denominator. There are also other sources of funding for health spending. Therefore, the government share and the families' out-of-pocket share might add up to less than 100%.
+
+```{python}
+import duckdb
+import matplotlib.pyplot as plt
+
+government = duckdb.sql(
+    "SELECT country, year, value "
+    "FROM 'data/raw/government_health_expenditure.csv' "
+    "ORDER BY country, year"
+).df()
+
+out_of_pocket = duckdb.sql(
+    "SELECT country, year, value "
+    "FROM 'data/raw/out_of_pocket.csv' "
+    "ORDER BY country, year"
+).df()
+```
+
+**Government share in 2000 and 2023 (% of current health expenditure)**
+
+```{python}
+duckdb.sql("""
+    SELECT country, year, ROUND(value, 1) AS government_pct
+    FROM government
+    WHERE year IN (2000, 2023)
+    ORDER BY country, year
+""").df()
+```
+
+**Household out-of-pocket share in 2000 and 2023 (% of current health expenditure)**
+
+```{python}
+duckdb.sql("""
+    SELECT country, year, ROUND(value, 1) AS out_of_pocket_pct
+    FROM out_of_pocket
+    WHERE year IN (2000, 2023)
+    ORDER BY country, year
+""").df()
+```
+
+In China, the proportion of health spending covered by the government increased from 22% in the year 2000 to 57.1% in the year 2023, which was an increase of 35.1 percentage points. In America, this proportion increased from 44.4% to 54.0%, which was an increase of 9.6 percentage points. In the year 2023, the difference between the two countries' government shares was only 3.1 percentage points, and China's percentage exceeded America's.
+
+```{python}
+#| label: fig-funding-trends
+#| fig-cap: "Shares of current health expenditure by funding source, 2000–2023. Source: World Bank, World Development Indicators."
+#| layout-ncol: 2
+
+fig, ax = plt.subplots(figsize=(5, 4))
+for country, subset in government.groupby("country"):
+    ax.plot(subset["year"], subset["value"], marker="o", markersize=3, label=country)
+ax.set_title("Government spending")
+ax.set_xlabel("Year")
+ax.set_ylabel("Share of health spending (%)")
+ax.legend()
+plt.tight_layout()
+plt.show()
+
+fig, ax = plt.subplots(figsize=(5, 4))
+for country, subset in out_of_pocket.groupby("country"):
+    ax.plot(subset["year"], subset["value"], marker="o", markersize=3, label=country)
+ax.set_title("Household out-of-pocket spending")
+ax.set_xlabel("Year")
+ax.set_ylabel("Share of health spending (%)")
+ax.legend()
+plt.tight_layout()
+plt.show()
+```
+
+The out-of-pocket share for Chinese families reached its peak in the year 2001 (@fig-funding-trends). Over the whole research period, the out-of-pocket share for Chinese families decreased from 60.1% in the year 2000 to 32.2% in 2023. As the diagram above shows, the American out-of-pocket share also decreased from 15.1% in 2000 to 10.9% in the year 2023. Although the two countries' government shares were pretty close to each other in 2023, the proportion of health spending paid directly by Chinese families was still quite high. Based only on those percentages, we cannot determine how much those families actually paid.
+
 ## Healthcare Expenditure and Outcomes
 
 In this section, we will ask if higher health spending is correlated with better health outcomes and how much each country gains in outcomes for additional dollars spent. 
@@ -194,6 +267,7 @@ the work it touched, for example drafting code, debugging an error, or
 editing prose.
 - Andy Wang: used Github Copilot suggest code to help with data validation code and written language; used ChatGPT to help solve the issue regarding my pull data python script code as initially it didn't work, as well as help fix my problems with Docker when I initially ran it.
 - Aidan Li: Asked Claude AI how to join a table with itself in the "Health spending and outcomes in 2000 and 2023" table. Attempted to build the figure with the original "long" table, errored, and Claude AI helped debug with `wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()`
+- Kejun Lu: I used ChatGPT to find the lectures I needed, help write and check my code for Component 3, troubleshoot a rendering error, and fix the grammar in my paragraphs.
 
 Every group member must be able to explain any part of this submission.
 
@@ -203,4 +277,5 @@ Say who did what. One or two sentences per person is enough.
 
 - Andy Wang: set up the shared GitHub repository, came up with the research question and the sub-questions, and revised the data collection script to retrieve all six indicators dara. Cleaned and validated the datasets, tested the Docker container, and wrote the Data and Methods and Data Validation sections.
 - Aidan Li: Analyzed the relationship between healthcare spending and health outcomes and built/wrote the DuckDB queries and interpretation in the "Healthcare Expenditure and Outcomes"  section. Additionally wrote the limitations section.
+- Kejun Lu: Compared government and household out-of-pocket spending shares in China and the United States and interpreted how they changed from 2000 to 2023.
 - Third group member: set up the container, edited the final report.
