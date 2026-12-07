@@ -20,17 +20,6 @@ execute:
   warning: false
 ---
 
-<!--
-How to use this file.
-
-Replace every section below with your own work. Keep the section
-headings, because they match the grading rubric.
-
-"echo: true" in the header above shows your code in the rendered
-report. The rubric asks for visible code, so leave that setting alone.
-
-Aim for 1,500 to 2,500 words, not counting code.
--->
 
 # Research question
 
@@ -38,7 +27,7 @@ How have healthcare expenditure and health outcomes evolved in the United States
 
 We're interested in this question because of our group's shared background in those two countries, and notably how the two's healthcare systems and policies differ. We know that healthcare expenditure and health outcomes are critical indicators of a country's well-being, so understanding the trends and differences between the United States and China can provide insights into the effectiveness of healthcare policies and investments in these two major economies.
 
-**Should add one sentence on what we found after we finish the analysis.**
+Between 2000 and 2023, China's healthcare spending per person increased much faster than spending in the US. By 2023, China and the US had very similar life expectancy and under-five mortality, even though the US still spent around nine times more healthcare money per person.
 
 # Data
 
@@ -347,8 +336,17 @@ Lastly, the indicators we analyze do not fully represent health outcomes. Life e
 
 # Conclusion
 
-Answer the question you asked at the top. Say what you found, and say
-what you would need in order to go further.
+Our research question asks how healthcare spending and health outcomes changed in China and the United States between 2000 and 2023, and how the two countries compare with each other.
+
+Healthcare spending increased in both countries. China's spending per person increased around eleven times, while US spending increased around three times. However, in 2023, the US still spent around nine times more per person and also spent a much larger percentage of GDP on healthcare.
+
+The way healthcare was funded also became somewhat more similar. The government share of healthcare spending increased in both countries. China's out-of-pocket share decreased a lot, from 60.1% to 32.2%. However, it was still much higher than the US level of 10.9%.
+
+The health outcomes became more similar than the spending levels did. The life expectancy gap decreased from 4.3 years to 0.4 years. Also, in 2023, China's under-five mortality became lower than the US rate. This means that by 2023, the two countries had similar health outcomes even though their healthcare spending was still very different.
+
+However, this analysis is only a descriptive comparison between two countries. We cannot say that higher or lower healthcare spending directly caused these changes in health outcomes. This issue is discussed more in the Limitations section.
+
+For future analysis, we could include more countries and more factors that may affect health, such as income and education. We could also study other health outcomes, such as quality of healthcare, instead of only looking at survival-related measures.
 
 # Use of AI
 
