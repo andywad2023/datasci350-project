@@ -112,6 +112,98 @@ country-year observations.
 
 # Results
 
+## Health Outcomes
+
+We track two outcomes: life expectancy at birth, in years, and under-five mortality, in deaths per 1,000 live births. The code reads only the saved files in `data/raw/`, so it gives the same results on every machine.
+
+```{python}
+import duckdb
+import matplotlib.pyplot as plt
+
+life = duckdb.sql("""
+    SELECT country_code, country, year, value
+    FROM 'data/raw/life_expectancy.csv'
+    ORDER BY country, year
+""").df()
+
+mortality = duckdb.sql("""
+    SELECT country_code, country, year, value
+    FROM 'data/raw/under_five_mortality.csv'
+    ORDER BY country, year
+""").df()
+```
+
+@tbl-outcomes-years joins the two outcomes on `country_code` and `year` for five years: the start and end of our sample, 2010, 2019 (before COVID-19) and 2021.
+
+```{python}
+#| label: tbl-outcomes-years
+#| tbl-cap: "Life expectancy at birth (years) and under-five mortality (deaths per 1,000 live births), selected years."
+
+duckdb.sql("""
+    SELECT l.country,
+           l.year,
+           ROUND(l.value, 1) AS life_expectancy,
+           ROUND(m.value, 1) AS under_five_mortality
+    FROM life AS l
+    INNER JOIN mortality AS m
+        ON l.country_code = m.country_code
+       AND l.year = m.year
+    WHERE l.year IN (2000, 2010, 2019, 2021, 2023)
+    ORDER BY l.country, l.year
+""").df()
+```
+
+```{python}
+#| label: fig-outcome-trends
+#| fig-cap: "Life expectancy at birth and under-five mortality, 2000–2023. Source: World Bank, World Development Indicators."
+#| fig-subcap:
+#|   - "Life expectancy at birth"
+#|   - "Under-five mortality"
+#| layout-ncol: 2
+
+fig, ax = plt.subplots(figsize=(5, 4))
+for country, subset in life.groupby("country"):
+    ax.plot(subset["year"], subset["value"], marker="o", markersize=3, label=country)
+ax.set_xlabel("Year")
+ax.set_ylabel("Years")
+ax.legend()
+plt.tight_layout()
+plt.show()
+
+fig, ax = plt.subplots(figsize=(5, 4))
+for country, subset in mortality.groupby("country"):
+    ax.plot(subset["year"], subset["value"], marker="o", markersize=3, label=country)
+ax.set_xlabel("Year")
+ax.set_ylabel("Deaths per 1,000 live births")
+ax.legend()
+plt.tight_layout()
+plt.show()
+```
+
+China's life expectancy rose almost every year, from 72.3 years in 2000 to 78.0 in 2023 (@tbl-outcomes-years). US life expectancy rose more slowly, from 76.6 to 78.8 in 2019, then fell to 76.3 in 2021, during the COVID-19 pandemic, before recovering to 78.4 in 2023 (@fig-outcome-trends). The gap between the two countries shrank from 4.3 years in 2000 to 0.4 years in 2023.
+
+@tbl-china-ahead joins China's rows to the US rows for the same year and keeps the years in which China's life expectancy was higher.
+
+```{python}
+#| label: tbl-china-ahead
+#| tbl-cap: "Years in which life expectancy at birth was higher in China than in the United States."
+
+duckdb.sql("""
+    SELECT cn.year,
+           ROUND(cn.value, 1) AS china,
+           ROUND(us.value, 1) AS united_states
+    FROM life AS cn
+    INNER JOIN life AS us
+        ON cn.year = us.year
+    WHERE cn.country_code = 'CHN'
+      AND us.country_code = 'USA'
+      AND cn.value > us.value
+    ORDER BY cn.year
+""").df()
+```
+
+China was ahead only in 2020, 2021 and 2022. US life expectancy fell in 2020 and 2021 and began to recover in 2022, but it stayed below China's until 2023. Under-five mortality shows a similar pattern. China's rate fell every year, from 36.6 to 6.1 deaths per 1,000 live births. The US rate fell more slowly, from 8.4 to 6.5, and has stayed at 6.5 since 2018. In 2023 China's rate was lower than the US rate for the first time in our sample. These are national averages, and they describe how outcomes changed, not what caused the changes.
+
 ## Healthcare Funding Structure
 
 From the year 2000 to 2023, the proportion of health spending covered by the government and the proportion paid directly by families changed in both China and America. How did the government share and the families' out-of-pocket share change in each country? These two proportions use that specific country's total current health expenditure for that year as their denominator. There are also other sources of funding for health spending. Therefore, the government share and the families' out-of-pocket share might add up to less than 100%.
