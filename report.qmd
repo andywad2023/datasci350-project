@@ -114,7 +114,7 @@ country-year observations.
 
 ## Health Outcomes
 
-We track two outcomes: life expectancy at birth, in years, and under-five mortality, in deaths per 1,000 live births. The code reads only the saved files in `data/raw/`, so it gives the same results on every machine.
+We focus on two health outcomes: life expectancy at birth (years) and under-five mortality (deaths per 1,000 live births). The code only reads the files saved in `data/raw/`, so the results should stay the same when the project runs on another machine.
 
 ```{python}
 import duckdb
@@ -132,8 +132,6 @@ mortality = duckdb.sql("""
     ORDER BY country, year
 """).df()
 ```
-
-@tbl-outcomes-years joins the two outcomes on `country_code` and `year` for five years: the start and end of our sample, 2010, 2019 (before COVID-19) and 2021.
 
 ```{python}
 #| label: tbl-outcomes-years
@@ -180,9 +178,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-China's life expectancy rose almost every year, from 72.3 years in 2000 to 78.0 in 2023 (@tbl-outcomes-years). US life expectancy rose more slowly, from 76.6 to 78.8 in 2019, then fell to 76.3 in 2021, during the COVID-19 pandemic, before recovering to 78.4 in 2023 (@fig-outcome-trends). The gap between the two countries shrank from 4.3 years in 2000 to 0.4 years in 2023.
-
-@tbl-china-ahead joins China's rows to the US rows for the same year and keeps the years in which China's life expectancy was higher.
+China's life expectancy increased almost every year, from 72.3 years in 2000 to 78.0 years in 2023 (@tbl-outcomes-years). The US increased more slowly. It went from 76.6 years in 2000 to 78.8 in 2019, but then dropped to 76.3 in 2021 during the COVID-19 period. After that, it recovered to 78.4 years in 2023 (@fig-outcome-trends). Because of these changes, the gap between China and the US became much smaller, from 4.3 years in 2000 to only 0.4 years in 2023.
 
 ```{python}
 #| label: tbl-china-ahead
@@ -202,7 +198,9 @@ duckdb.sql("""
 """).df()
 ```
 
-China was ahead only in 2020, 2021 and 2022. US life expectancy fell in 2020 and 2021 and began to recover in 2022, but it stayed below China's until 2023. Under-five mortality shows a similar pattern. China's rate fell every year, from 36.6 to 6.1 deaths per 1,000 live births. The US rate fell more slowly, from 8.4 to 6.5, and has stayed at 6.5 since 2018. In 2023 China's rate was lower than the US rate for the first time in our sample. These are national averages, and they describe how outcomes changed, not what caused the changes.
+China had higher life expectancy than the US only in 2020, 2021, and 2022 (@tbl-china-ahead). US life expectancy dropped in 2020 and 2021 and started recovering in 2022, but it did not become higher than China's again until 2023.
+
+Under-five mortality shows a similar trend. China's rate decreased every year, from 36.6 deaths per 1,000 live births to 6.1. The US rate decreased much more slowly, from 8.4 to 6.5, and it stayed around 6.5 after 2018. In 2023, China's under-five mortality became lower than the US for the first time in our sample. These numbers are national averages, so they show how the outcomes changed over time, but they cannot tell us what caused these changes.
 
 ## Healthcare Funding Structure
 
