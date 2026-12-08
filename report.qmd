@@ -350,14 +350,10 @@ For future analysis, we could include more countries and more factors that may a
 
 # Use of AI
 
-State how your group used AI tools. Name each tool. Say which parts of
-the work it touched, for example drafting code, debugging an error, or
-editing prose.
 - Andy Wang: used Github Copilot suggest code to help with data validation code and written language; used ChatGPT to help solve the issue regarding my pull data python script code as initially it didn't work, as well as help fix my problems with Docker when I initially ran it.
 - Aidan Li: Asked Claude AI how to join a table with itself in the "Health spending and outcomes in 2000 and 2023" table. Attempted to build the figure with the original "long" table, errored, and Claude AI helped debug with `wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()`
 - Kejun Lu: I used ChatGPT to find the lectures I needed, help write and check my code for Component 3, troubleshoot a rendering error, and fix the grammar in my paragraphs.
-
-Every group member must be able to explain any part of this submission.
+- Bobby Hu: I used Claude to assist with drafting SQL queries and organizing the report, and ChatGPT to review my work against the course requirements. I reviewed the code, checked the results against the datasets, and revised the analysis and written sections.
 
 # Contribution statement
 
@@ -367,3 +363,4 @@ Say who did what. One or two sentences per person is enough.
 - Aidan Li: Analyzed the relationship between healthcare spending and health outcomes and built/wrote the DuckDB queries and interpretation in the "Healthcare Expenditure and Outcomes"  section. Additionally wrote the limitations section.
 - Kejun Lu: Compared government and household out-of-pocket spending shares in China and the United States and interpreted how they changed from 2000 to 2023.
 - Third group member: set up the container, edited the final report.
+- Bobby Hu: My main contribution was the Health Outcomes section. I worked on the DuckDB queries that join life expectancy and under-five mortality using country_code and year, the comparison between China and the US by year, the two-panel figure, and the interpretation of the results. I also added a summary of the main findings in the opening section and worked on the Conclusion.
