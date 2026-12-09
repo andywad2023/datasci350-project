@@ -101,6 +101,101 @@ country-year observations.
 
 # Results
 
+## Healthcare Expenditure
+
+To start things off, we first look at how much each country spends on healthcare: both per person (PPP dollars) and as a share of GDP. This is because per person tells us how much money goes towards each person's care, while share of GDP breaks down how big of a priority healthcare is compared to the size of each country's economy.
+
+```{python}
+#lecture 22, lecture 25
+import duckdb
+import matplotlib.pyplot as plt
+
+#spending per person (ppp dollars)
+spending = duckdb.sql("""
+    SELECT country, year, value
+    FROM 'data/raw/health_expenditure_ppp.csv'
+    ORDER BY country, year
+""").df()
+
+#spending as share of gdp
+gdp_share = duckdb.sql("""
+    SELECT country, year, value
+    FROM 'data/raw/health_expenditure_gdp.csv'
+    ORDER BY country, year
+""").df()
+```
+
+```{python}
+#| label: spending-key-years
+#| echo: true
+
+#spending per person in a few key years
+duckdb.sql("""
+    SELECT country, year, ROUND(value, 0) AS per_person
+    FROM spending
+    WHERE year IN (2000, 2010, 2020, 2023)
+    ORDER BY country, year
+""").df()
+```
+
+```{python}
+#| label: gdp-share-key-years
+#| echo: true
+
+#share of gdp in a few key years
+duckdb.sql("""
+    SELECT country, year, ROUND(value, 1) AS share_of_gdp
+    FROM gdp_share
+    WHERE year IN (2000, 2007, 2020, 2023)
+    ORDER BY country, year
+""").df()
+```
+
+```{python}
+#| label: gdp-share-average
+#| echo: true
+
+#average share of gdp for each country; lec 22
+duckdb.sql("""
+    SELECT country, ROUND(AVG(value), 1) AS average_share
+    FROM gdp_share
+    GROUP BY country
+    ORDER BY country
+""").df()
+```
+
+```{python}
+#| label: fig-spending-per-person-plotted
+#| fig-cap: "Health Spending per Person, 2000–2023 (PPP dollars). Blue is China, orange is the United States. Source: World Bank, World Development Indicators."
+#| echo: true
+fig, ax = plt.subplots(figsize=(7, 4))
+
+#lecture 25
+for country, subset in spending.groupby("country"):
+    ax.plot(subset["year"], subset["value"])
+
+plt.xlabel("Year")
+plt.ylabel("PPP dollars per person")
+plt.show()
+```
+
+With @fig-spending-per-person-plotted, it shows that health spend per person all the way from 2000 to 2023. Visually, we can argue that China's line is very flat next to the US. But, China's growth is actually drastic, going from $130 to a whopping $1,487 per person. This is roughly 11 times of growth, while the US went from $4,549 to $13,473 (only about 3 times). Hence, numerically the US went from spending about 35 times more than China to only about 9 times more even though the dollar gap still got bigger.
+
+```{python}
+#| label: fig-gdp-share-plotted
+#| fig-cap: "Health Spending as a Share of GDP, 2000–2023. Blue is China, orange is the United States. Source: World Bank, World Development Indicators."
+#| echo: true
+fig, ax = plt.subplots(figsize=(7, 4))
+for country, subset in gdp_share.groupby("country"):
+    ax.plot(subset["year"], subset["value"])
+
+plt.xlabel("Year")
+plt.ylabel("% of GDP")
+plt.show()
+```
+
+Through @fig-gdp-share-plotted, we can see that it shows spending as a share of GDP. To preface, on average the US spends 15.7% of its GDP on healthcare compared to 4.6% for China. China's shares dipped to 3.6% in 2007 before climbing back up to 5.9%. Meanwhile, the US share jumped to 18.5% in 2020 and then fell back to 16.7%. All of these values are current PPP dollars so part of this growth is can also be reasoned as inflation.
+
 ## Health Outcomes
 
 We focus on two health outcomes: life expectancy at birth (years) and under-five mortality (deaths per 1,000 live births). The code only reads the files saved in `data/raw/`, so the results should stay the same when the project runs on another machine.
@@ -338,7 +433,7 @@ Lastly, the indicators we analyze do not fully represent health outcomes. Life e
 
 Our research question asks how healthcare spending and health outcomes changed in China and the United States between 2000 and 2023, and how the two countries compare with each other.
 
-Healthcare spending increased in both countries. China's spending per person increased around eleven times, while US spending increased around three times. However, in 2023, the US still spent around nine times more per person and also spent a much larger percentage of GDP on healthcare.
+Healthcare spending increased in both countries. China's spending per person increased around eleven times, while US spending increased around three times. However, in 2023, the US still spent around nine times more per person and also spent a much larger percentage of GDP on healthcare (16.7% compared to 5.9%).
 
 The way healthcare was funded also became somewhat more similar. The government share of healthcare spending increased in both countries. China's out-of-pocket share decreased a lot, from 60.1% to 32.2%. However, it was still much higher than the US level of 10.9%.
 
@@ -354,6 +449,7 @@ For future analysis, we could include more countries and more factors that may a
 - Aidan Li: Asked Claude AI how to join a table with itself in the "Health spending and outcomes in 2000 and 2023" table. Attempted to build the figure with the original "long" table, errored, and Claude AI helped debug with `wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()`
 - Kejun Lu: I used ChatGPT to find the lectures I needed, help write and check my code for Component 3, troubleshoot a rendering error, and fix the grammar in my paragraphs.
 - Bobby Hu: I used Claude to assist with drafting SQL queries and organizing the report, and ChatGPT to review my work against the course requirements. I reviewed the code, checked the results against the datasets, and revised the analysis and written sections.
+- James Tsai: I used GitHub Copilot to help with organizing, and formatting code. Used Google Gemini to figure out issues with Jupyter Kernel, swapping and updating kernel so it can run the code and html with docker.
 
 # Contribution statement
 
@@ -364,3 +460,4 @@ Say who did what. One or two sentences per person is enough.
 - Kejun Lu: Compared government and household out-of-pocket spending shares in China and the United States and interpreted how they changed from 2000 to 2023.
 - Third group member: set up the container, edited the final report.
 - Bobby Hu: My main contribution was the Health Outcomes section. I worked on the DuckDB queries that join life expectancy and under-five mortality using country_code and year, the comparison between China and the US by year, the two-panel figure, and the interpretation of the results. I also added a summary of the main findings in the opening section and worked on the Conclusion.
+- James Tsai: Setting up, analyzed and wrote out the Health Expenditure portion, including its DUCKDB queries, the spending charts and its interpretations. Checking over project with professor, as well as groupmates' conclusion.
