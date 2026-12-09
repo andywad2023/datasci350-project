@@ -453,11 +453,8 @@ For future analysis, we could include more countries and more factors that may a
 
 # Contribution statement
 
-Say who did what. One or two sentences per person is enough.
-
 - Andy Wang: set up the shared GitHub repository, came up with the research question and the sub-questions, and revised the data collection script to retrieve all six indicators dara. Cleaned and validated the datasets, tested the Docker container, and wrote the Data and Methods and Data Validation sections.
 - Aidan Li: Analyzed the relationship between healthcare spending and health outcomes and built/wrote the DuckDB queries and interpretation in the "Healthcare Expenditure and Outcomes"  section. Additionally wrote the limitations section.
 - Kejun Lu: Compared government and household out-of-pocket spending shares in China and the United States and interpreted how they changed from 2000 to 2023.
-- Third group member: set up the container, edited the final report.
 - Bobby Hu: My main contribution was the Health Outcomes section. I worked on the DuckDB queries that join life expectancy and under-five mortality using country_code and year, the comparison between China and the US by year, the two-panel figure, and the interpretation of the results. I also added a summary of the main findings in the opening section and worked on the Conclusion.
 - James Tsai: Setting up, analyzed and wrote out the Health Expenditure portion, including its DUCKDB queries, the spending charts and its interpretations. Checking over project with professor, as well as groupmates' conclusion.
