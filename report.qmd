@@ -414,7 +414,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-As we can see from @tbl-spend-outcome from 2000 to 2023, China's spending increased about 11 times from 130 to 1,487 PPP dollars. Life expectancy increased by 5.7 years and the under-five mortality fell from 36.6 to 6.1 deaths per 1,000 births. US, on the other hand, increased spending by three times from 4,549 to 13,473 PPP dollars. Life expectancy rose by only 1.7 years and the under-five mortality fell from 8.4 to 6.5. If we put this per dollar, China gained about 4.2 years of life expectancy for each extra 1,000 dollars per person while the US only gained about 0.2 years. This shows us that both countries spent much more money on health in 2023 than 2000, but China's outcomes were far more successful.
+As we can see from @tbl-spend-outcome from 2000 to 2023, China's spending increased about 11 times from 130 to 1,487 PPP dollars. Life expectancy increased by 5.7 years and the under-five mortality fell from 36.6 to 6.1 deaths per 1,000 births. US, on the other hand, increased spending by three times from 4,549 to 13,473 PPP dollars. Life expectancy rose by only 1.7 years and the under-five mortality fell from 8.4 to 6.5. If we put this per dollar, China gained about 4.2 years of life expectancy for each extra 1,000 dollars per person while the US only gained about 0.2 years. This shows us that both countries spent much more money on health in 2023 than 2000, but China's outcomes improved far more.
 
 Now if we take a look at @fig-spend-outcome, we are able to analyze this pattern over time. China's line seems to be climbing steeply with increasing spending, while the US's line is much flatter and even falls in 2020 and 2021 due to COVID-19 (even though spending continues to rise). What's most interesting is that in 2023, the US was spending around nine times more per person than China, but the life expectancy was around the same (78.4 vs. 78.0 years). This may be due to diminishing returns as China started from a much worse position in 2000, while the US was already near the top. These patterns are purely an association and do not prove or disprove the effectiveness of spending.
 
@@ -442,7 +442,7 @@ For future analysis, we could include more countries and more factors that may a
 
 # Use of AI
 
-- Andy Wang: used Github Copilot suggest code to help with data validation code and written language; used ChatGPT to help solve the issue regarding my pull data python script code as initially it didn't work, as well as help fix my problems with Docker when I initially ran it.
+- Andy Wang: used GitHub Copilot to suggest code to help with data validation code and written language; used ChatGPT to help solve the issue regarding my pull data python script code as initially it didn't work, as well as help fix my problems with Docker when I initially ran it.
 - Aidan Li: Asked Claude AI how to join a table with itself in the "Health spending and outcomes in 2000 and 2023" table. Attempted to build the figure with the original "long" table, errored, and Claude AI helped debug with `wide = long.pivot(index = ["country", "year"], columns = "indicator", values="value").reset_index()`
 - Kejun Lu: I used ChatGPT to find the lectures I needed, help write and check my code for Component 3, troubleshoot a rendering error, and fix the grammar in my paragraphs.
 - Bobby Hu: I used Claude to assist with drafting SQL queries and organizing the report, and ChatGPT to review my work against the course requirements. I reviewed the code, checked the results against the datasets, and revised the analysis and written sections.
@@ -450,8 +450,8 @@ For future analysis, we could include more countries and more factors that may a
 
 # Contribution statement
 
-- Andy Wang: set up the shared GitHub repository, came up with the research question and the sub-questions, and revised the data collection script to retrieve all six indicators dara. Cleaned and validated the datasets, tested the Docker container, and wrote the Data and Methods and Data Validation sections.
-- Aidan Li: Analyzed the relationship between healthcare spending and health outcomes and built/wrote the DuckDB queries and interpretation in the "Healthcare Expenditure and Outcomes"  section. Additionally wrote the limitations section.
+- Andy Wang: set up the shared GitHub repository, came up with the research question and the sub-questions, and revised the data collection script to retrieve all six indicators. Cleaned and validated the datasets, tested the Docker container, and wrote the Data and Methods and Data Validation sections.
+- Aidan Li: Analyzed the relationship between healthcare spending and health outcomes and built/wrote the DuckDB queries and interpretation in the "Healthcare Expenditure and Outcomes" section. Additionally wrote the limitations section.
 - Kejun Lu: Compared government and household out-of-pocket spending shares in China and the United States and interpreted how they changed from 2000 to 2023.
 - Bobby Hu: My main contribution was the Health Outcomes section. I worked on the DuckDB queries that join life expectancy and under-five mortality using country_code and year, the comparison between China and the US by year, the two-panel figure, and the interpretation of the results. I also added a summary of the main findings in the opening section and worked on the Conclusion.
 - James Tsai: Setting up, analyzed and wrote out the Health Expenditure portion, including its DUCKDB queries, the spending charts and its interpretations. Checking over project with professor, as well as groupmates' conclusion.
