@@ -74,7 +74,11 @@ We present our findings through descriptive statistics and visualizations, inclu
 Before conducting the analysis, we check the completeness of our datasets by examining the number of observations, countries, years, missing values and duplicate country-year combinations for each indicator.
 
 ```{python}
+#| label: tbl-validation
+#| tbl-cap: "Completeness checks for each indicator."
+
 import duckdb
+import matplotlib.pyplot as plt
 
 df = duckdb.sql("""
     SELECT *
@@ -96,7 +100,7 @@ duckdb.sql("""
 """).df()
 ```
 
-After checking our dataset, there are 288 indicator observations, or 48 country-year combinations across six indicators. There are no missing values or duplicate
+After checking our dataset (@tbl-validation), there are 288 indicator observations, or 48 country-year combinations across six indicators. There are no missing values or duplicate
 country-year observations.
 
 # Results
@@ -107,9 +111,6 @@ To start things off, we first look at how much each country spends on healthcare
 
 ```{python}
 #lecture 22, lecture 25
-import duckdb
-import matplotlib.pyplot as plt
-
 #spending per person (ppp dollars)
 spending = duckdb.sql("""
     SELECT country, year, value
@@ -201,9 +202,6 @@ plt.show()
 We focus on two health outcomes: life expectancy at birth (years) and under-five mortality (deaths per 1,000 live births). The code only reads the files saved in `data/raw/`, so the results should stay the same when the project runs on another machine.
 
 ```{python}
-import duckdb
-import matplotlib.pyplot as plt
-
 life = duckdb.sql("""
     SELECT country_code, country, year, value
     FROM 'data/raw/life_expectancy.csv'
@@ -291,9 +289,6 @@ Under-five mortality shows a similar trend. China's rate decreased every year, f
 From the year 2000 to 2023, the proportion of health spending covered by the government and the proportion paid directly by families changed in both China and America. How did the government share and the families' out-of-pocket share change in each country? These two proportions use that specific country's total current health expenditure for that year as their denominator. There are also other sources of funding for health spending. Therefore, the government share and the families' out-of-pocket share might add up to less than 100%.
 
 ```{python}
-import duckdb
-import matplotlib.pyplot as plt
-
 government = duckdb.sql(
     "SELECT country, year, value "
     "FROM 'data/raw/government_health_expenditure.csv' "
@@ -371,9 +366,6 @@ In this section, we will ask if higher health spending is correlated with better
 ```{python}
 #| label: tbl-spend-outcome
 #| tbl-cap: "Health spending and outcomes in 2000 and 2023."
-
-import duckdb
-import matplotlib.pyplot as plt
 
 long = duckdb.sql("""
     SELECT country, year, indicator, value
