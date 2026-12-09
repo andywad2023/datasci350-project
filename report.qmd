@@ -307,9 +307,10 @@ out_of_pocket = duckdb.sql(
 ).df()
 ```
 
-**Government share in 2000 and 2023 (% of current health expenditure)**
-
 ```{python}
+#| label: tbl-government-share
+#| tbl-cap: "Government share of current health expenditure (%), 2000 and 2023."
+
 duckdb.sql("""
     SELECT country, year, ROUND(value, 1) AS government_pct
     FROM government
@@ -318,9 +319,10 @@ duckdb.sql("""
 """).df()
 ```
 
-**Household out-of-pocket share in 2000 and 2023 (% of current health expenditure)**
-
 ```{python}
+#| label: tbl-out-of-pocket-share
+#| tbl-cap: "Household out-of-pocket share of current health expenditure (%), 2000 and 2023."
+
 duckdb.sql("""
     SELECT country, year, ROUND(value, 1) AS out_of_pocket_pct
     FROM out_of_pocket
@@ -329,11 +331,14 @@ duckdb.sql("""
 """).df()
 ```
 
-In China, the proportion of health spending covered by the government increased from 22% in the year 2000 to 57.1% in the year 2023, which was an increase of 35.1 percentage points. In America, this proportion increased from 44.4% to 54.0%, which was an increase of 9.6 percentage points. In the year 2023, the difference between the two countries' government shares was only 3.1 percentage points, and China's percentage exceeded America's.
+In China, the proportion of health spending covered by the government increased from 22.0% in the year 2000 to 57.1% in the year 2023, which was an increase of 35.1 percentage points (@tbl-government-share). In America, this proportion increased from 44.4% to 54.0%, which was an increase of 9.6 percentage points. In the year 2023, the difference between the two countries' government shares was only 3.1 percentage points, and China's percentage exceeded America's.
 
 ```{python}
 #| label: fig-funding-trends
 #| fig-cap: "Shares of current health expenditure by funding source, 2000–2023. Source: World Bank, World Development Indicators."
+#| fig-subcap:
+#|   - "Government spending"
+#|   - "Household out-of-pocket spending"
 #| layout-ncol: 2
 
 fig, ax = plt.subplots(figsize=(5, 4))
@@ -357,7 +362,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-The out-of-pocket share for Chinese families reached its peak in the year 2001 (@fig-funding-trends). Over the whole research period, the out-of-pocket share for Chinese families decreased from 60.1% in the year 2000 to 32.2% in 2023. As the diagram above shows, the American out-of-pocket share also decreased from 15.1% in 2000 to 10.9% in the year 2023. Although the two countries' government shares were pretty close to each other in 2023, the proportion of health spending paid directly by Chinese families was still quite high. Based only on those percentages, we cannot determine how much those families actually paid.
+The out-of-pocket share for Chinese families reached its peak in the year 2001 (@fig-funding-trends). Over the whole research period, the out-of-pocket share for Chinese families decreased from 60.1% in the year 2000 to 32.2% in 2023 (@tbl-out-of-pocket-share). The American out-of-pocket share also decreased from 15.1% in 2000 to 10.9% in the year 2023. Although the two countries' government shares were pretty close to each other in 2023, the proportion of health spending paid directly by Chinese families was still quite high. Based only on those percentages, we cannot determine how much those families actually paid.
 
 ## Healthcare Expenditure and Outcomes
 
