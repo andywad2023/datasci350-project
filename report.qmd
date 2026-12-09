@@ -126,8 +126,8 @@ gdp_share = duckdb.sql("""
 ```
 
 ```{python}
-#| label: spending-key-years
-#| echo: true
+#| label: tbl-spending-key-years
+#| tbl-cap: "Health spending per person (current international dollars, PPP), selected years."
 
 #spending per person in a few key years
 duckdb.sql("""
@@ -139,8 +139,8 @@ duckdb.sql("""
 ```
 
 ```{python}
-#| label: gdp-share-key-years
-#| echo: true
+#| label: tbl-gdp-share-key-years
+#| tbl-cap: "Health spending as a share of GDP (%), selected years."
 
 #share of gdp in a few key years
 duckdb.sql("""
@@ -152,8 +152,8 @@ duckdb.sql("""
 ```
 
 ```{python}
-#| label: gdp-share-average
-#| echo: true
+#| label: tbl-gdp-share-average
+#| tbl-cap: "Average health spending as a share of GDP (%), 2000–2023."
 
 #average share of gdp for each country; lec 22
 duckdb.sql("""
@@ -166,35 +166,35 @@ duckdb.sql("""
 
 ```{python}
 #| label: fig-spending-per-person-plotted
-#| fig-cap: "Health Spending per Person, 2000–2023 (PPP dollars). Blue is China, orange is the United States. Source: World Bank, World Development Indicators."
-#| echo: true
+#| fig-cap: "Health spending per person, 2000–2023 (current international dollars, PPP). Source: World Bank, World Development Indicators."
 fig, ax = plt.subplots(figsize=(7, 4))
 
 #lecture 25
 for country, subset in spending.groupby("country"):
-    ax.plot(subset["year"], subset["value"])
+    ax.plot(subset["year"], subset["value"], label=country)
 
 plt.xlabel("Year")
 plt.ylabel("PPP dollars per person")
+plt.legend()
 plt.show()
 ```
 
-With @fig-spending-per-person-plotted, it shows that health spend per person all the way from 2000 to 2023. Visually, we can argue that China's line is very flat next to the US. But, China's growth is actually drastic, going from $130 to a whopping $1,487 per person. This is roughly 11 times of growth, while the US went from $4,549 to $13,473 (only about 3 times). Hence, numerically the US went from spending about 35 times more than China to only about 9 times more even though the dollar gap still got bigger.
+@fig-spending-per-person-plotted shows health spending per person from 2000 to 2023. Visually, China's line looks very flat next to the US. But China's growth is actually drastic, going from 130 to 1,487 PPP dollars per person (@tbl-spending-key-years). This is roughly 11 times its 2000 level, while the US went from 4,549 to 13,473 PPP dollars (only about 3 times). Hence, the US went from spending about 35 times as much as China per person to only about 9 times as much, even though the dollar gap still got bigger. These values are in current international dollars, which are not adjusted for inflation, so part of the growth over time reflects rising prices.
 
 ```{python}
 #| label: fig-gdp-share-plotted
-#| fig-cap: "Health Spending as a Share of GDP, 2000–2023. Blue is China, orange is the United States. Source: World Bank, World Development Indicators."
-#| echo: true
+#| fig-cap: "Health spending as a share of GDP, 2000–2023. Source: World Bank, World Development Indicators."
 fig, ax = plt.subplots(figsize=(7, 4))
 for country, subset in gdp_share.groupby("country"):
-    ax.plot(subset["year"], subset["value"])
+    ax.plot(subset["year"], subset["value"], label=country)
 
 plt.xlabel("Year")
 plt.ylabel("% of GDP")
+plt.legend()
 plt.show()
 ```
 
-Through @fig-gdp-share-plotted, we can see that it shows spending as a share of GDP. To preface, on average the US spends 15.7% of its GDP on healthcare compared to 4.6% for China. China's shares dipped to 3.6% in 2007 before climbing back up to 5.9%. Meanwhile, the US share jumped to 18.5% in 2020 and then fell back to 16.7%. All of these values are current PPP dollars so part of this growth is can also be reasoned as inflation.
+@fig-gdp-share-plotted shows spending as a share of GDP. On average, the US spent 15.7% of its GDP on healthcare, compared to 4.6% for China (@tbl-gdp-share-average). China's share dipped to 3.6% in 2007 before climbing back up to 5.9% in 2023. Meanwhile, the US share jumped to 18.5% in 2020 and then fell back to 16.7% in 2023 (@tbl-gdp-share-key-years).
 
 ## Health Outcomes
 
